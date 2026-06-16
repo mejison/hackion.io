@@ -1,0 +1,62 @@
+//
+// Content
+//
+
+.content-wrapper {
+    padding-block: 3rem;
+
+    @include media-breakpoint-up(md) {
+        padding-block: 5rem;
+    }
+}
+
+.section-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+
+    @include media-breakpoint-up(lg) {
+        gap: 5rem;
+    }
+
+    & > section {
+        scroll-margin-top: 6rem;
+    }
+}
+
+// Home Sections
+.home-section-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 5rem;
+    padding-block-end: 5rem;
+    position: relative;
+
+    @include media-breakpoint-up(md) {
+        gap: 6rem;
+        padding-block-end: 6rem;
+    }
+
+    @include media-breakpoint-up(lg) {
+        gap: 8rem;
+        padding-block-end: 8rem;
+    }
+
+    @include media-breakpoint-up(xl) {
+        gap: 9rem;
+        padding-block-end: 9rem;
+    }
+}
+
+// Section
+.section {
+
+}
+
+.section--has-padding {
+    padding-block: 3rem;
+
+    @include media-breakpoint-up(md) {
+        padding-block: 5rem;
+    }
+}

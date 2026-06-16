@@ -1,0 +1,90 @@
+//
+// Swiper
+//
+.swiper-nav {
+    display: flex;
+    gap: 0.5rem;
+
+    @include media-breakpoint-up(lg) {
+        gap: 0.75rem;
+    }
+
+    &__btn {
+        width: 2.25rem;
+        height: 2.25rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: $bgc-700;
+        border: var(--#{$prefix}border-width) solid var(--#{$prefix}border-color);
+        border-radius: $border-radius;
+        transition: all .2s ease;
+
+        @include media-breakpoint-up(lg) {
+            width: 3rem;
+            height: 3rem;
+        }
+
+        svg {
+            width: 1rem;
+            height: 1rem;
+            color: $fg-0;
+
+            @include media-breakpoint-up(lg) {
+                width: 1.25rem;
+                height: 1.25rem;
+            }
+        }
+
+        &:hover {
+            background-color: $accent;
+            border-color: $accent-300;
+        }
+    }
+
+    // Alternative (darker)
+    .card--base & {
+        .swiper-nav__btn {
+            background-color: $bgc-900;
+            border: var(--#{$prefix}border-width) solid var(--#{$prefix}border-color);
+
+            &:hover {
+                background-color: $accent;
+                border-color: $accent-300;
+            }
+        }
+    }
+}
+
+// Authoheight
+.swiper-wrapper {
+    align-items: stretch !important;
+}
+
+.swiper-wrapper .swiper-slide {
+    height: auto !important;
+}
+
+// Testimonials Slider
+.swiper-testimonials-container {
+
+    // @media (min-width: 2208px) {
+    //   max-width: 2208px;
+    //   width: 2208px;
+    // }
+}
+
+// .swiper-testimonials {
+
+//   @include media-breakpoint-up(xxl) {
+
+//     .swiper-slide {
+//       opacity: .4;
+//     }
+//     .swiper-slide-active + .swiper-slide,
+//     .swiper-slide-active + .swiper-slide + .swiper-slide,
+//     .swiper-slide-active + .swiper-slide + .swiper-slide + .swiper-slide {
+//       opacity: 1;
+//     }
+//   }
+// }

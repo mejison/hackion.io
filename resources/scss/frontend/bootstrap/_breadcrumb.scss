@@ -1,0 +1,20 @@
+//
+// Breadcrumb
+//
+
+.breadcrumb {
+    @include media-breakpoint-down(md) {
+        font-size: $fs-sm;
+    }
+}
+
+.breadcrumb-item {
+    font-family: $headings-font-family;
+    font-style: $headings-font-style;
+    font-weight: $headings-font-weight;
+    text-transform: $headings-text-transform;
+
+    &.active {
+
+    }
+}

@@ -1,0 +1,71 @@
+// Ranking Tabs
+.ranking-tabs {
+    overflow: hidden;
+
+    &__list {
+        margin-block-end: -1px;
+    }
+
+    &__item {
+        padding-inline: 0;
+        border-right: 1px solid $card-border-color;
+        border-bottom: 1px solid $card-border-color;
+
+        > a {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding-inline: 1rem;
+            padding-block: 1.5rem;
+            display: flex;
+            align-items: center;
+            @extend %heading;
+            margin-bottom: 0;
+            line-height: 1.25rem;
+            text-transform: uppercase;
+            font-style: normal;
+            transition: background-color .3s ease;
+
+            &::before {
+                content: "";
+                display: block;
+                position: absolute;
+                inset-block-start: 0;
+                inset-inline: 0;
+                height: 0.1875rem;
+            }
+
+            &:hover {
+                background-color: $bgc-800;
+            }
+        }
+
+        &:first-child {
+            > a {
+                border-top-left-radius: $card-border-radius;
+                border-bottom-left-radius: $card-border-radius;
+            }
+        }
+
+        &:last-child {
+            border-right: 0;
+
+            > a {
+                border-top-right-radius: $card-border-radius;
+                border-bottom-right-radius: $card-border-radius;
+            }
+        }
+
+        // Active
+        &--active {
+            > a {
+
+                &::before {
+                    background-color: $accent;
+                }
+            }
+        }
+    }
+}

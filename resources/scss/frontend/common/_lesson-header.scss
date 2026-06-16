@@ -1,0 +1,94 @@
+//
+// Lesson - Header
+//
+
+// Header
+.header-lesson {
+    position: fixed;
+    z-index: 3;
+    inset-block-start: 0;
+    inset-inline: 0;
+    border-block-end: 1px solid $bgc-500;
+    background-color: rgba($bgc-900, 0.9);
+    backdrop-filter: blur(8px);
+
+    &__inner {
+        padding-block: $spacer * 0.5;
+    }
+
+    &__primary {
+        min-width: 0;
+    }
+
+    &__divider {
+        width: 1px;
+        flex-shrink: 0;
+        background: $border-color-dark;
+        margin-block: calc($spacer * 0.5 * -1);
+        height: calc(100% + #{$spacer});
+    }
+
+    &__heading {
+        overflow: hidden
+    }
+
+    &__title {
+        @extend %heading;
+        font-size: $fs-base;
+        line-height: 1em;
+        text-transform: none;
+        color: $headings-color-dark;
+        margin: 0;
+        padding-block-end: 0.1em;
+    }
+
+    &__subtitle {
+        font-size: $fs-xs;
+        line-height: $lh-xs;
+        text-transform: uppercase;
+        color: $fg-300;
+    }
+
+    // Buttons
+    &__btn-content,
+    &__btn-comments {
+        padding-inline-start: $spacer * 1.125;
+
+        svg {
+            &:first-of-type {
+                display: block;
+            }
+
+            &:last-of-type {
+                display: none;
+            }
+        }
+
+        &.is-toggled svg {
+            &:first-of-type {
+                display: none;
+            }
+
+            &:last-of-type {
+                display: block;
+            }
+        }
+
+        @include media-breakpoint-down(lg) {
+            width: 2.5rem;
+            height: 2.5rem;
+            padding: 0;
+
+            > span {
+                display: none;
+            }
+
+            svg {
+                width: 1.25rem;
+                height: 1.25rem;
+            }
+        }
+    }
+
+
+}

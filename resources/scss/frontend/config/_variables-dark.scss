@@ -1,0 +1,380 @@
+@import "/resources/vendor/bootstrap/scss/functions";
+@import "/resources/vendor/bootstrap/scss/mixins";
+
+//- Options
+//- ----------------------------------------------
+// Quickly modify global styling by enabling or disabling optional features.
+$enable-dark-mode: true;
+$color-mode-type: data;
+
+
+//- Base
+//- ----------------------------------------------
+
+
+//- Colors
+//- ----------------------------------------------
+// Primitive Colors
+$plum-950: #1e202f;
+$plum-900: #282840;
+$plum-800: #323150;
+$plum-700: #383759;
+$plum-600: #363555;
+$plum-500: #3c3b5b;
+
+$gray-200: #d2d2d2;
+$gray-300: #938fa4;
+$gray-400: #7f7e8c;
+
+$violet-300: #8040f5;
+$violet-400: #6a3bc0;
+
+$green-300: #3ffeca;
+$green-400: #0fe3ab;
+
+$red-400: #f92552;
+
+$yellow-400: #ffb400;
+$white: #fff;
+$black: #000;
+
+// Semantic Colors
+$primary: $violet-400;
+$primary-300: $violet-300;
+$primary-400: $violet-400; // alias to $primary
+$secondary: $plum-500;
+$accent: $green-400;
+$accent-300: $green-300;
+$accent-400: $green-400; // alias to $accent
+$success: $green-400;
+$info: $violet-400;
+$warning: $yellow-400;
+$danger: $red-400;
+$light: $white;
+$dark: $black;
+
+// Background colors
+$bgc-950: $plum-950;
+$bgc-900: $plum-900;
+$bgc-800: $plum-800;
+$bgc-700: $plum-700;
+$bgc-600: $plum-600;
+$bgc-500: $plum-500;
+
+// Foreground colors
+$fg-900: $dark;
+$fg-400: $gray-400;
+$fg-300: $gray-300;
+$fg-200: $gray-200;
+$fg-0: $light;
+
+
+$theme-colors: (
+    "primary-300": $primary-300,
+    "primary": $primary,
+    "accent-300": $accent-300,
+    "accent": $accent,
+    "secondary": $secondary,
+    "success": $success,
+    "info": $info,
+    "warning": $warning,
+    "danger": $danger,
+    "light": $light,
+    "dark": $dark
+);
+
+
+//- Body
+//- ----------------------------------------------
+// Settings for the `<body>` element.
+
+$body-color-dark: $fg-0;
+$body-bg-dark: $bgc-900;
+
+
+//- Links
+//- ----------------------------------------------
+// Style anchor elements.
+$link-color-dark: $accent;
+$link-hover-color-dark: $accent-300;
+
+
+// Components
+//- ----------------------------------------------
+// Define common padding and border radius sizes and more.
+$border-color-dark: $bgc-500;
+
+$focus-ring-color: rgba($accent, $focus-ring-opacity);
+$focus-ring-box-shadow: 0 0 $focus-ring-blur $focus-ring-width $focus-ring-color;
+
+
+// Typography
+//- ----------------------------------------------
+$headings-color-dark: $fg-0;
+
+
+// Tables
+//- ----------------------------------------------
+$table-color: var(--#{$prefix}body-color);
+$table-bg: $bgc-700;
+$table-accent-bg: transparent !default;
+$table-accent-color: $fg-0;
+
+$table-border-factor: .1 !default;
+$table-border-color: var(--#{$prefix}border-color) !default;
+
+
+// Buttons + Forms
+//- ----------------------------------------------
+// Shared variables that are reassigned to `$input-` and `$btn-` specific variables.
+$input-btn-focus-color: $focus-ring-color;
+$input-btn-focus-box-shadow: $focus-ring-box-shadow;
+
+
+// Buttons
+//- ----------------------------------------------
+// For each of Bootstrap's buttons, define text, background, and border color.
+$btn-box-shadow: inset 0 1px 0 rgba($white, .15), 0 1px 1px rgba($black, .075);
+$btn-focus-box-shadow: $input-btn-focus-box-shadow;
+$btn-active-box-shadow: inset 0 3px 5px rgba($black, .125);
+
+$btn-link-color: $fg-0;
+$btn-link-hover-color: $fg-200;
+$btn-link-disabled-color: $gray-400;
+
+
+// Forms
+//- ----------------------------------------------
+$input-bg: var(--#{$prefix}body-bg);
+$input-disabled-color: null;
+$input-disabled-bg: var(--#{$prefix}secondary-bg);
+$input-disabled-border-color: null;
+
+$input-color: var(--#{$prefix}body-color) !default;
+$input-border-color: var(--#{$prefix}border-color) !default;
+// $input-box-shadow:                      $box-shadow-inset !default;
+
+$input-focus-bg: $input-bg;
+$input-focus-border-color: $accent;
+$input-focus-color: $fg-0;
+$input-focus-width: $input-btn-focus-width;
+$input-focus-box-shadow: $input-btn-focus-box-shadow;
+
+$input-placeholder-color: $fg-300;
+$input-plaintext-color: var(--#{$prefix}body-color) !default;
+
+$form-label-color: $fg-0;
+
+$form-check-input-bg: $input-bg;
+$form-check-input-focus-border: $input-focus-border-color;
+$form-check-input-focus-box-shadow: $focus-ring-box-shadow;
+
+$form-check-label-color: $headings-color-dark;
+
+$form-check-input-checked-color: $fg-0;
+$form-check-input-checked-bg-color: $accent;
+$form-check-input-checked-border-color: $form-check-input-checked-bg-color;
+$form-check-input-checked-bg-image: url("data:image/svg+xml,<svg viewBox='0 0 20 20' fill='#{$form-check-input-checked-color}' xmlns='http://www.w3.org/2000/svg'><path fill-rule='evenodd' clip-rule='evenodd' d='M16.707 5.29303C16.8945 5.48056 16.9998 5.73487 16.9998 6.00003C16.9998 6.26519 16.8945 6.5195 16.707 6.70703L8.70701 14.707C8.51948 14.8945 8.26517 14.9998 8.00001 14.9998C7.73485 14.9998 7.48054 14.8945 7.29301 14.707L3.29301 10.707C3.11085 10.5184 3.01006 10.2658 3.01234 10.0036C3.01461 9.74143 3.11978 9.49062 3.30519 9.30521C3.4906 9.1198 3.74141 9.01464 4.00361 9.01236C4.26581 9.01008 4.51841 9.11087 4.70701 9.29303L8.00001 12.586L15.293 5.29303C15.4805 5.10556 15.7348 5.00024 16 5.00024C16.2652 5.00024 16.5195 5.10556 16.707 5.29303Z' /></svg>");
+
+$form-check-radio-checked-bg-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'><circle r='3' fill='#{$accent}'/></svg>") !default;
+
+$input-group-addon-color: $fg-400;
+$input-group-addon-bg: $input-bg;
+$input-group-addon-border-color: $input-border-color;
+
+$form-select-color: $fg-0;
+
+$form-select-bg: $input-bg;
+$form-select-indicator-color-dark: $fg-0;
+$form-select-indicator-dark: url("data:image/svg+xml,<svg viewBox='0 0 14 14' fill='#{$form-select-indicator-color-dark}' xmlns='http://www.w3.org/2000/svg'><path fill-rule='evenodd' clip-rule='evenodd' d='M3.70507 5.10509C3.83634 4.97386 4.01436 4.90014 4.19997 4.90014C4.38559 4.90014 4.5636 4.97386 4.69487 5.10509L6.99997 7.41019L9.30507 5.10509C9.36965 5.03823 9.44689 4.98491 9.53229 4.94822C9.61769 4.91153 9.70955 4.89222 9.80249 4.89141C9.89544 4.89061 9.98761 4.90832 10.0736 4.94351C10.1597 4.97871 10.2378 5.03069 10.3035 5.09641C10.3693 5.16214 10.4213 5.24029 10.4564 5.32632C10.4916 5.41235 10.5094 5.50453 10.5085 5.59747C10.5077 5.69042 10.4884 5.78227 10.4517 5.86767C10.4151 5.95308 10.3617 6.03032 10.2949 6.09489L7.49487 8.89489C7.3636 9.02612 7.18559 9.09984 6.99997 9.09984C6.81436 9.09984 6.63634 9.02612 6.50507 8.89489L3.70507 6.09489C3.57384 5.96362 3.50012 5.7856 3.50012 5.59999C3.50012 5.41437 3.57384 5.23636 3.70507 5.10509Z'/></svg>");
+
+
+$form-switch-color-dark: $fg-0;
+$form-switch-bg-color-dark: $fg-400;
+$form-switch-bg-image-dark: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'><circle r='3' fill='#{$form-switch-color-dark}'/></svg>");
+
+
+$form-file-button-color: $fg-0;
+$form-file-button-bg: $bgc-700;
+$form-file-button-hover-bg: $bgc-600;
+
+
+// Form validation
+$form-feedback-valid-color: $success;
+$form-feedback-invalid-color: $danger;
+
+$form-feedback-icon-valid-color: $form-feedback-valid-color;
+$form-feedback-icon-valid: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M20.0489 6.35159C20.2739 6.57662 20.4002 6.88179 20.4002 7.19999C20.4002 7.51819 20.2739 7.82335 20.0489 8.04839L10.4489 17.6484C10.2239 17.8734 9.91869 17.9997 9.60049 17.9997C9.28229 17.9997 8.97712 17.8734 8.75209 17.6484L3.95209 12.8484C3.7335 12.6221 3.61255 12.3189 3.61528 12.0043C3.61801 11.6897 3.74422 11.3887 3.96671 11.1662C4.1892 10.9437 4.49017 10.8175 4.80481 10.8148C5.11944 10.812 5.42257 10.933 5.64889 11.1516L9.60049 15.1032L18.3521 6.35159C18.5771 6.12662 18.8823 6.00024 19.2005 6.00024C19.5187 6.00024 19.8239 6.12662 20.0489 6.35159Z' fill='#{$form-feedback-icon-valid-color}'/%3E%3C/svg%3E%0A");
+$form-feedback-icon-invalid-color: $form-feedback-invalid-color;
+$form-feedback-icon-invalid: url("data:image/svg+xml,%3Csvg width='26' height='26' viewBox='0 0 26 26' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M6.5 19.5L19.5 6.5M6.5 6.5L19.5 19.5' stroke='#{$form-feedback-icon-invalid-color}' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E%0A");
+
+$form-valid-color: $form-feedback-valid-color;
+$form-valid-border-color: $form-feedback-valid-color;
+$form-invalid-color: $form-feedback-invalid-color;
+$form-invalid-border-color: $form-feedback-invalid-color;
+
+$form-validation-states: (
+    "valid": (
+        "color": var(--#{$prefix}form-valid-color),
+        "icon": $form-feedback-icon-valid,
+        "tooltip-color": #fff,
+        "tooltip-bg-color": var(--#{$prefix}success),
+        "focus-box-shadow": 0 0 $input-btn-focus-blur $input-focus-width rgba(var(--#{$prefix}success-rgb), $input-btn-focus-color-opacity),
+        "border-color": var(--#{$prefix}form-valid-border-color),
+    ),
+    "invalid": (
+        "color": var(--#{$prefix}form-invalid-color),
+        "icon": $form-feedback-icon-invalid,
+        "tooltip-color": #fff,
+        "tooltip-bg-color": var(--#{$prefix}danger),
+        "focus-box-shadow": 0 0 $input-btn-focus-blur $input-focus-width rgba(var(--#{$prefix}danger-rgb), $input-btn-focus-color-opacity),
+        "border-color": var(--#{$prefix}form-invalid-border-color),
+    )
+);
+
+// Close
+//- ----------------------------------------------
+$btn-close-color: $fg-0;
+$btn-close-bg-color: $primary;
+$btn-close-bg: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='#{$btn-close-color}'><path d='M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414z'/></svg>") !default;
+$btn-close-focus-shadow: none;
+$btn-close-white-filter: none;
+
+
+// Offcanvas
+//- ----------------------------------------------
+$offcanvas-border-color: $bgc-700;
+
+
+// Navbar
+//- ----------------------------------------------
+$navbar-dark-color: rgba($white, .55) !default;
+$navbar-dark-hover-color: rgba($white, .75) !default;
+$navbar-dark-active-color: $white !default;
+$navbar-dark-disabled-color: rgba($white, .25) !default;
+$navbar-dark-icon-color: $navbar-dark-color !default;
+$navbar-dark-toggler-icon-bg: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke-width='1.5' stroke='#{$fg-0}'><path stroke-linecap='round' stroke-linejoin='round' d='M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5' /></svg>");
+$navbar-dark-toggler-border-color: rgba($white, 0);
+$navbar-dark-brand-color: $navbar-dark-active-color !default;
+$navbar-dark-brand-hover-color: $navbar-dark-active-color !default;
+
+
+// Cards
+//- ----------------------------------------------
+$card-title-color: $headings-color-dark;
+$card-subtitle-color: null;
+$card-border-color: var(--#{$prefix}border-color);
+$card-cap-bg: $bgc-600;
+$card-cap-color: $headings-color-dark;
+
+
+// Accordion
+//- ----------------------------------------------
+$accordion-color: var(--#{$prefix}body-color);
+$accordion-bg: var(--#{$prefix}body-bg);
+$accordion-border-color: var(--#{$prefix}border-color);
+
+$accordion-button-color: $fg-0;
+$accordion-button-active-color: $fg-0;
+$accordion-button-active-bg: $accordion-bg;
+
+$accordion-icon-color-dark: $fg-0;
+$accordion-icon-active-color-dark: $fg-0;
+
+$accordion-button-icon-dark: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='#{$accordion-icon-color-dark}' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M6.35183 8.7516C6.57687 8.52663 6.88203 8.40026 7.20023 8.40026C7.51843 8.40026 7.8236 8.52663 8.04863 8.7516L12.0002 12.7032L15.9518 8.7516C16.0625 8.63699 16.1949 8.54557 16.3413 8.48268C16.4878 8.41979 16.6452 8.38668 16.8046 8.3853C16.9639 8.38391 17.1219 8.41428 17.2694 8.47461C17.4169 8.53495 17.5508 8.62405 17.6635 8.73673C17.7762 8.8494 17.8653 8.98338 17.9256 9.13085C17.986 9.27833 18.0163 9.43635 18.0149 9.59568C18.0135 9.75502 17.9804 9.91248 17.9176 10.0589C17.8547 10.2053 17.7632 10.3377 17.6486 10.4484L12.8486 15.2484C12.6236 15.4734 12.3184 15.5997 12.0002 15.5997C11.682 15.5997 11.3769 15.4734 11.1518 15.2484L6.35183 10.4484C6.12687 10.2234 6.00049 9.9182 6.00049 9.6C6.00049 9.2818 6.12687 8.97663 6.35183 8.7516Z'/%3E%3C/svg%3E%0A");
+$accordion-button-active-icon-dark: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='#{$accordion-icon-active-color-dark}' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M6.35183 8.7516C6.57687 8.52663 6.88203 8.40026 7.20023 8.40026C7.51843 8.40026 7.8236 8.52663 8.04863 8.7516L12.0002 12.7032L15.9518 8.7516C16.0625 8.63699 16.1949 8.54557 16.3413 8.48268C16.4878 8.41979 16.6452 8.38668 16.8046 8.3853C16.9639 8.38391 17.1219 8.41428 17.2694 8.47461C17.4169 8.53495 17.5508 8.62405 17.6635 8.73673C17.7762 8.8494 17.8653 8.98338 17.9256 9.13085C17.986 9.27833 18.0163 9.43635 18.0149 9.59568C18.0135 9.75502 17.9804 9.91248 17.9176 10.0589C17.8547 10.2053 17.7632 10.3377 17.6486 10.4484L12.8486 15.2484C12.6236 15.4734 12.3184 15.5997 12.0002 15.5997C11.682 15.5997 11.3769 15.4734 11.1518 15.2484L6.35183 10.4484C6.12687 10.2234 6.00049 9.9182 6.00049 9.6C6.00049 9.2818 6.12687 8.97663 6.35183 8.7516Z'/%3E%3C/svg%3E%0A");
+
+
+// Tooltips
+//- ----------------------------------------------
+$tooltip-color: $fg-0;
+$tooltip-bg: $bgc-950;
+
+
+// Dropdowns
+//- ----------------------------------------------
+// Dropdown menu container and contents.
+$dropdown-color: var(--#{$prefix}body-color);
+$dropdown-bg: $bgc-700;
+$dropdown-border-color: var(--#{$prefix}border-color);
+$dropdown-divider-bg: $dropdown-border-color;
+$dropdown-box-shadow: 0px 0px 0px 0px rgba(0, 0, 0, 0.10), 0px 9px 20px 0px rgba(0, 0, 0, 0.10), 0px 36px 36px 0px rgba(0, 0, 0, 0.09), 0px 81px 49px 0px rgba(0, 0, 0, 0.05), 0px 144px 58px 0px rgba(0, 0, 0, 0.01), 0px 225px 63px 0px rgba(0, 0, 0, 0.00);
+$dropdown-link-color: $fg-0;
+$dropdown-link-hover-color: $link-hover-color-dark;
+$dropdown-link-hover-bg: $bgc-600;
+
+$dropdown-link-active-color: $accent;
+$dropdown-link-active-bg: $bgc-600;
+
+$dropdown-link-disabled-color: var(--#{$prefix}tertiary-color) !default;
+
+$dropdown-header-color: $body-color-dark;
+
+
+// Pagination
+//- ----------------------------------------------
+$pagination-color: $fg-0;
+$pagination-bg: $bgc-700;
+
+$pagination-border-color: var(--#{$prefix}border-color);
+
+$pagination-focus-color: var(--#{$prefix}link-hover-color);
+$pagination-focus-bg: var(--#{$prefix}secondary-bg);
+$pagination-focus-box-shadow: none;
+$pagination-focus-outline: 0;
+
+$pagination-hover-color: $fg-0;
+$pagination-hover-bg: $accent;
+$pagination-hover-border-color: $accent-300;
+
+$pagination-active-color: $fg-0;
+$pagination-active-bg: $accent;
+$pagination-active-border-color: $accent-300;
+
+$pagination-disabled-color: $fg-300;
+$pagination-disabled-bg: $bgc-500;
+$pagination-disabled-border-color: $bgc-500;
+
+
+// Breadcrumb
+//- ----------------------------------------------
+$breadcrumb-divider-color: $fg-0;
+$breadcrumb-active-color: $fg-0;
+
+
+// Badge
+//- ----------------------------------------------
+$badge-color: $fg-0;
+
+
+// Modals
+//- ----------------------------------------------
+$modal-content-color: null !default;
+$modal-content-bg: $bgc-700;
+$modal-content-border-color: var(--#{$prefix}border-color);
+
+$modal-backdrop-bg: $bgc-950;
+$modal-backdrop-opacity: .9;
+
+$modal-header-border-color: var(--#{$prefix}border-color) !default;
+
+$modal-footer-bg: null !default;
+$modal-footer-border-color: $modal-header-border-color !default;
+
+
+// Progress bars
+//- ----------------------------------------------
+$progress-bg: #4e4d71;
+$progress-box-shadow: none;
+$progress-bar-color: $white;
+$progress-bar-bg: $primary-300;
+
+
+// Code
+//- ----------------------------------------------
+$code-color: $fg-0;
+
+$kbd-color: var(--#{$prefix}body-bg) !default;
+$kbd-bg: var(--#{$prefix}body-color) !default;
+
+$pre-color: null !default;

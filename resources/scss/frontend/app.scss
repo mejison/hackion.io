@@ -1,0 +1,136 @@
+// style.scss
+@import './../../vendor/swiper/swiper-bundle.min.css';
+// 1. Functons
+@import '/resources/vendor/bootstrap/scss/functions';
+
+// 2. Default variable overrides
+@import 'config/variables';
+@import 'config/variables-dark';
+
+// 3. Remainder of required Bootstrap stylesheets
+@import '/resources/vendor/bootstrap/scss/variables';
+@import '/resources/vendor/bootstrap/scss/variables-dark';
+
+// 4. Default map overrides
+
+// 5. Remainder of required parts
+@import '/resources/vendor/bootstrap/scss/maps';
+@import '/resources/vendor/bootstrap/scss/mixins';
+@import '/resources/vendor/bootstrap/scss/root';
+
+// 6. Other parts
+@import '/resources/vendor/bootstrap/scss/utilities';
+@import '/resources/vendor/bootstrap/scss/reboot';
+@import '/resources/vendor/bootstrap/scss/type';
+@import '/resources/vendor/bootstrap/scss/images';
+@import '/resources/vendor/bootstrap/scss/containers';
+@import '/resources/vendor/bootstrap/scss/grid';
+@import '/resources/vendor/bootstrap/scss/tables';
+@import '/resources/vendor/bootstrap/scss/forms';
+@import '/resources/vendor/bootstrap/scss/buttons';
+@import '/resources/vendor/bootstrap/scss/transitions';
+@import '/resources/vendor/bootstrap/scss/dropdown';
+@import '/resources/vendor/bootstrap/scss/nav';
+@import '/resources/vendor/bootstrap/scss/navbar';
+@import '/resources/vendor/bootstrap/scss/card';
+@import '/resources/vendor/bootstrap/scss/accordion';
+@import '/resources/vendor/bootstrap/scss/breadcrumb';
+@import '/resources/vendor/bootstrap/scss/pagination';
+@import '/resources/vendor/bootstrap/scss/badge';
+@import '/resources/vendor/bootstrap/scss/alert';
+@import '/resources/vendor/bootstrap/scss/progress';
+@import '/resources/vendor/bootstrap/scss/close';
+@import '/resources/vendor/bootstrap/scss/toasts';
+@import '/resources/vendor/bootstrap/scss/modal';
+@import '/resources/vendor/bootstrap/scss/tooltip';
+@import '/resources/vendor/bootstrap/scss/offcanvas';
+
+// 7. Utilities API last to generate classes based on the Sass map in `_utilities.scss`
+@import '/resources/vendor/bootstrap/scss/utilities/api';
+
+// 8. Custom Boostrap styles
+@import 'bootstrap/reboot';
+@import 'bootstrap/type';
+@import 'bootstrap/tables';
+@import 'bootstrap/forms';
+@import 'bootstrap/buttons';
+@import 'bootstrap/dropdown';
+@import 'bootstrap/navbar';
+@import 'bootstrap/card';
+@import 'bootstrap/accordion';
+@import 'bootstrap/breadcrumb';
+@import 'bootstrap/pagination';
+@import 'bootstrap/badge';
+@import 'bootstrap/alert';
+@import 'bootstrap/offcanvas';
+@import 'bootstrap/close';
+@import 'bootstrap/toasts';
+@import 'bootstrap/progress';
+@import 'bootstrap/modal';
+@import 'bootstrap/helpers';
+
+// 9. Common Custom styles
+@import 'common/duotone';
+@import 'common/caret';
+@import 'common/prose';
+@import 'common/header';
+@import 'common/hero';
+@import 'common/page-title';
+@import 'common/vm-title';
+@import 'common/module-title';
+@import 'common/course-title';
+@import 'common/account-profile-title';
+@import 'common/account-dashboard-title';
+@import 'common/content';
+@import 'common/sign-forms';
+@import 'common/avatar-form';
+@import 'common/account-nav';
+@import 'common/footer';
+@import 'common/lesson-layout';
+@import 'common/lesson-landing';
+@import 'common/lesson-header';
+@import 'common/lesson-title';
+@import 'common/lesson-content';
+@import 'common/lesson-footer';
+
+// 10. Components
+@import 'components/switch';
+@import 'components/faq';
+@import 'components/posts-featured';
+@import 'components/posts';
+@import 'components/pricing';
+@import 'components/filter';
+@import 'components/widget';
+@import 'components/rating';
+@import 'components/iconbox';
+@import 'components/statbox';
+@import 'components/info-list';
+@import 'components/progress-bars';
+@import 'components/course';
+@import 'components/module';
+@import 'components/lessons-list';
+@import 'components/vm';
+@import 'components/page-nav';
+@import 'components/prev-next-nav';
+@import 'components/swiper';
+@import 'components/stars-grid';
+@import 'components/reviews';
+@import 'components/comments';
+@import 'components/video';
+@import 'components/user-info';
+@import 'components/user-card';
+@import 'components/ranking';
+@import 'components/rank-change';
+@import 'components/rank-card';
+@import 'components/cta';
+@import 'components/cat-box';
+@import 'components/features-box';
+@import 'components/stats';
+@import 'components/testimonials';
+@import 'components/ranking-tabs';
+@import 'components/help-center';
+@import 'components/quests';
+@import 'components/contact-info-card';
+@import 'components/simple-lab-questions';
+
+@import 'components/hexagon';

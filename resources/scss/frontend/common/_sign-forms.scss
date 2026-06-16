@@ -1,0 +1,27 @@
+//
+// Sign In & Up forms & Reset Password
+//
+
+.sign-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+
+    &__text {
+
+        a {
+            color: $fg-0;
+
+            &:hover {
+                color: $link-hover-color-dark;
+            }
+        }
+    }
+}
+
+
+.reset-password-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}

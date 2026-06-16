@@ -1,0 +1,5 @@
+require('./hexagon')
+require('./echo')
+require('./rating')
+require('./swiper')
+require('./bootstrap')

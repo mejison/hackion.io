@@ -1,0 +1,113 @@
+//
+// User Rank Card
+//
+
+.rank-card {
+    height: 100%;
+
+    &__body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    &__content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    &__icon {
+        margin-block-start: 0.5rem;
+        margin-block-end: 1.5rem;
+
+        svg {
+            width: 4rem;
+            height: 4rem;
+        }
+    }
+
+    &__title {
+
+    }
+
+    &__desc {
+        margin-block-start: 1rem;
+        align-self: stretch;
+    }
+
+    &__requirements {
+        margin-block-start: auto;
+        padding-block-start: 2rem;
+        align-self: stretch;
+
+        &-label {
+            @extend %heading;
+            gap: 0.35em;
+            font-size: $fs-sm;
+            line-height: 1.2em;
+            text-transform: $headings-text-transform;
+            margin-block-end: 1em;
+        }
+
+        &-list {
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        &-item {
+            padding: 0 0 0 1.75rem;
+            position: relative;
+
+            svg {
+                content: "";
+                width: 1.125rem;
+                height: 1.125rem;
+                position: absolute;
+                inset-inline-start: 0;
+                inset-block-start: 0.25rem;
+                stroke: $fg-300;
+            }
+
+            &--completed {
+
+                svg {
+                    stroke: $accent;
+                }
+            }
+        }
+    }
+
+    &__footer {
+        text-align: center;
+
+        &-status {
+            @extend %heading;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35em;
+            font-size: $fs-sm;
+            line-height: 1.2em;
+            text-transform: $headings-text-transform;
+            margin: 0;
+
+            svg {
+                width: 1rem;
+                height: 1rem;
+                fill: currentColor;
+                margin-block-start: -0.1em;
+            }
+
+            &--locked {
+                color: $fg-300;
+            }
+
+            &--unlocked {
+                color: $fg-0;
+            }
+        }
+    }
+}

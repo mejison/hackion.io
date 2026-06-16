@@ -1,0 +1,18 @@
+//
+// Prev Next Nav
+//
+
+.prev-next-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    &__btn {
+        align-items: center;
+
+        svg {
+            width: .875rem;
+            height: .875rem;
+        }
+    }
+}

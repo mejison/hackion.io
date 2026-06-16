@@ -1,0 +1,297 @@
+//
+// Buttons
+//
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: var(--#{$prefix}btn-padding-y) var(--#{$prefix}btn-padding-x);
+    font-family: var(--#{$prefix}btn-font-family);
+    @include font-size(var(--#{$prefix}btn-font-size));
+    font-weight: var(--#{$prefix}btn-font-weight);
+    line-height: var(--#{$prefix}btn-line-height);
+    color: var(--#{$prefix}btn-color);
+    text-align: center;
+    justify-content: center;
+    text-decoration: if($link-decoration == none, null, none);
+    white-space: $btn-white-space;
+    vertical-align: middle;
+    cursor: if($enable-button-pointers, pointer, null);
+    user-select: none;
+    @extend %heading;
+    text-transform: uppercase;
+    margin-block-end: 0;
+    border: var(--#{$prefix}btn-border-width) solid var(--#{$prefix}btn-border-color);
+    @include border-radius(var(--#{$prefix}btn-border-radius));
+    @include gradient-bg(var(--#{$prefix}btn-bg));
+    @include box-shadow(var(--#{$prefix}btn-box-shadow));
+    @include transition($btn-transition);
+
+    &:hover {
+        color: var(--#{$prefix}btn-hover-color);
+        text-decoration: if($link-hover-decoration == underline, none, null);
+        background-color: var(--#{$prefix}btn-hover-bg);
+        border-color: var(--#{$prefix}btn-hover-border-color);
+    }
+
+    .btn-check + &:hover {
+        // override for the checkbox/radio buttons
+        color: var(--#{$prefix}btn-color);
+        background-color: var(--#{$prefix}btn-bg);
+        border-color: var(--#{$prefix}btn-border-color);
+    }
+
+    &:focus-visible {
+        color: var(--#{$prefix}btn-hover-color);
+        @include gradient-bg(var(--#{$prefix}btn-hover-bg));
+        border-color: var(--#{$prefix}btn-hover-border-color);
+        outline: 0;
+        // Avoid using mixin so we can pass custom focus shadow properly
+        @if $enable-shadows {
+            box-shadow: var(--#{$prefix}btn-box-shadow), var(--#{$prefix}btn-focus-box-shadow);
+        } @else {
+            box-shadow: var(--#{$prefix}btn-focus-box-shadow);
+        }
+    }
+
+    .btn-check:focus-visible + & {
+        border-color: var(--#{$prefix}btn-hover-border-color);
+        outline: 0;
+        // Avoid using mixin so we can pass custom focus shadow properly
+        @if $enable-shadows {
+            box-shadow: var(--#{$prefix}btn-box-shadow), var(--#{$prefix}btn-focus-box-shadow);
+        } @else {
+            box-shadow: var(--#{$prefix}btn-focus-box-shadow);
+        }
+    }
+
+    .btn-check:checked + &,
+    :not(.btn-check) + &:active,
+    &:first-child:active,
+    &.active,
+    &.show {
+        color: var(--#{$prefix}btn-active-color);
+        background-color: var(--#{$prefix}btn-active-bg);
+        // Remove CSS gradients if they're enabled
+        background-image: if($enable-gradients, none, null);
+        border-color: var(--#{$prefix}btn-active-border-color);
+        @include box-shadow(var(--#{$prefix}btn-active-shadow));
+
+        &:focus-visible {
+            // Avoid using mixin so we can pass custom focus shadow properly
+            @if $enable-shadows {
+                box-shadow: var(--#{$prefix}btn-active-shadow), var(--#{$prefix}btn-focus-box-shadow);
+            } @else {
+                box-shadow: var(--#{$prefix}btn-focus-box-shadow);
+            }
+        }
+    }
+
+    &:disabled,
+    &.disabled,
+    fieldset:disabled & {
+        color: var(--#{$prefix}btn-disabled-color);
+        pointer-events: none;
+        background-color: var(--#{$prefix}btn-disabled-bg);
+        background-image: if($enable-gradients, none, null);
+        border-color: var(--#{$prefix}btn-disabled-border-color);
+        opacity: var(--#{$prefix}btn-disabled-opacity);
+        @include box-shadow(none);
+    }
+}
+
+
+//
+// Alternate buttons
+//
+
+// scss-docs-start btn-variant-loops
+@each $color, $value in $theme-colors {
+    .btn-#{$color} {
+        @if $color == "light" {
+            @include button-variant(
+                    $value,
+                    $value,
+                $hover-background: shade-color($value, $btn-hover-bg-shade-amount),
+                $hover-border: shade-color($value, $btn-hover-border-shade-amount),
+                $active-background: shade-color($value, $btn-active-bg-shade-amount),
+                $active-border: shade-color($value, $btn-active-border-shade-amount)
+            );
+        } @else if $color == "dark" {
+            @include button-variant(
+                    $value,
+                    $value,
+                $hover-background: tint-color($value, $btn-hover-bg-tint-amount),
+                $hover-border: tint-color($value, $btn-hover-border-tint-amount),
+                $active-background: tint-color($value, $btn-active-bg-tint-amount),
+                $active-border: tint-color($value, $btn-active-border-tint-amount)
+            );
+        } @else {
+            @include button-variant($value, $value);
+        }
+    }
+}
+
+@each $color, $value in $theme-colors {
+    .btn-outline-#{$color} {
+        @include button-outline-variant($value);
+    }
+}
+
+// scss-docs-end btn-variant-loops
+.btn-danger {
+    color: $fg-0;
+
+    &:hover,
+    &:active,
+    &:first-child:active {
+        color: $fg-0 !important;
+    }
+}
+
+.btn-outline-primary {
+    color: $fg-0;
+}
+
+.btn-outline-secondary {
+    color: $fg-0;
+}
+
+.btn-outline-accent {
+    color: $fg-0;
+
+    &:hover,
+    &:active,
+    &:first-child:active {
+        color: $fg-0 !important;
+    }
+}
+
+.btn-accent {
+    color: $fg-0;
+
+    &:hover,
+    &:active,
+    &:disabled,
+    &:first-child:active {
+        color: $fg-0;
+    }
+}
+
+
+//
+// Link buttons
+//
+
+// Make a button look and behave like a link
+.btn-link {
+    font-weight: bold;
+}
+
+.btn {
+
+    &.btn-lg {
+        gap: 0.5rem;
+
+        svg {
+            width: 1rem;
+            height: 1rem;
+        }
+    }
+}
+
+
+//
+// Icon buttons
+//
+.btn-icon {
+    position: relative;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    svg {
+        width: 1.25rem;
+        height: 1.25rem;
+    }
+
+    // Sizes
+    &.btn-lg {
+        width: 3rem;
+        height: 3rem;
+
+        svg {
+            width: 1.5rem;
+            height: 1.5rem;
+        }
+    }
+
+    &.btn-xs {
+        width: 1.5rem;
+        height: 1.5rem;
+
+        svg {
+            width: .75rem;
+            height: .75rem;
+        }
+
+        &[class*="btn-outline"] {
+            border-width: 1px;
+        }
+    }
+
+    // Type: Outline
+    &[class*="btn-outline"] {
+        svg {
+            stroke: $fg-400;
+        }
+    }
+
+    // Colors: Secondary
+    &.btn-secondary {
+        svg {
+            stroke: $fg-0;
+        }
+    }
+
+    &.btn-outline-secondary[class*="btn-icon-stroke"] {
+        &:hover {
+            svg {
+                stroke: $fg-0;
+            }
+        }
+    }
+
+    &.btn-icon-stroke-danger {
+        svg {
+            stroke: $danger;
+        }
+    }
+}
+
+.btn__bull {
+    display: block;
+    position: absolute;
+    inset-block-start: -0.125rem;
+    inset-inline-end: .375rem;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: $border-radius-pill;
+    background-color: $accent;
+}
+
+.btn-icon-stroke-1\.5 {
+    svg {
+        stroke-width: 1.5;
+    }
+}
+
+.btn-icon-stroke-2 {
+    svg {
+        stroke-width: 2;
+    }
+}

@@ -1,0 +1,276 @@
+//
+// Lesson
+//
+
+// Lesson Content Sidebar
+.lesson-content-sidebar {
+    position: fixed;
+    z-index: 4;
+    top: 57px;
+    inset-inline-start: 0;
+    height: calc(100dvh - 57px);
+    width: 375px;
+    background-color: $bgc-800;
+    overflow-y: auto;
+    overflow-x: hidden;
+    border-inline-end: 1px solid $border-color-dark;
+    transform: translateX(-100%);
+    transition: none;
+
+    &.is-visible {
+        transform: translateX(0);
+        transition: transform 0.3s cubic-bezier(0.075, 0.82, 0.165, 1);
+    }
+
+    &__heading {
+        padding: $spacer * 1.125;
+    }
+
+    .progress-title {
+        font-size: $fs-sm;
+        color: $fg-300;
+    }
+
+    // Accordion
+    .accordion--stacked {
+        border-radius: 0;
+        margin-inline-end: -1px;
+    }
+
+    .accordion--stacked .accordion-item {
+        border-radius: 0;
+    }
+
+    .accordion--stacked .accordion-button {
+        padding-inline-end: 1.125rem;
+        padding-inline-start: 3rem;
+        padding-block: 1.25rem;
+
+        @include media-breakpoint-down(lg) {
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1.5rem;
+        }
+
+        &::before {
+            width: 4px;
+        }
+
+        &::after {
+            inset-block-start: 1.375rem;
+            inset-inline-start: 0.875rem;
+            // inset-block-start: (50% - #{$accordion-icon-width});
+        }
+    }
+
+    .accordion-button__title {
+        text-transform: none;
+        font-weight: 600;
+    }
+
+    .accordion--stacked .lessons-list__item-icon {
+        inset-block-start: 1.3125rem;
+        inset-inline-start: $spacer * 1.125;
+        width: 1.125rem;
+        height: 1.125rem;
+    }
+
+    .accordion--stacked .lessons-list__link {
+        padding-block: 1.125rem;
+        padding-inline-start: 3rem;
+        padding-inline-end: $spacer * 1.125;
+    }
+}
+
+// Lesson Heading
+.lesson-heading {
+    margin-block-end: $spacer * 0.75;
+
+    @include media-breakpoint-up(lg) {
+        margin-block-end: $spacer * 1.5;
+    }
+
+    &__subtitle {
+        font-size: $fs-base;
+        line-height: $lh-base;
+        color: $fg-300;
+    }
+
+    &__title {
+
+    }
+}
+
+// Lesson Questions Sidebar
+.lesson-content-sidebar--questions {
+    transform: translateX(100%);
+    inset-inline-start: auto;
+    inset-inline-end: 0;
+    border-inline-end: 0;
+    border-inline-start: 1px solid $border-color-dark;
+}
+
+// Lesson Practical Progress
+.lesson-practical-progress {
+    border-block-start: 1px solid $border-color-dark;
+    counter-reset: question;
+
+    &__item {
+        position: relative;
+        padding-block: 0.75rem;
+        padding-inline: 3.75rem 2.25rem;
+        margin-inline: -1.125rem;
+        border-block-end: 1px solid $border-color-dark;
+        color: $fg-300;
+        transition: background-color 0.3s ease;
+
+        &:hover {
+            background-color: $bgc-500;
+        }
+
+        &--answered {
+            color: $fg-0;
+        }
+
+        &--current {
+            background-color: $bgc-600;
+
+            &::before {
+                content: "";
+                display: block;
+                position: absolute;
+                inset-block: 0;
+                inset-inline-start: 1.125rem;
+                width: 0.25rem;
+                background-color: $primary-300;
+            }
+
+            &--not-checked {
+
+                .lesson-practical-progress__status svg {
+                    color: $fg-0;
+                    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+                }
+            }
+        }
+
+        // Answers
+        &--answer-correct {
+
+        }
+
+        &--answer-incorrect {
+
+        }
+
+        &--answer-skipped {
+
+        }
+    }
+
+    &__title {
+        &::before {
+            display: inline-block;
+            counter-increment: question;
+            content: counter(question) ".";
+            margin-inline-end: 0.25em;
+        }
+    }
+
+    &__status {
+        position: absolute;
+        top: 0.625rem;
+        inset-inline-start: 2.25rem;
+
+        svg {
+            width: 0.75rem;
+            height: 0.75rem;
+        }
+
+        &--answered {
+            color: $fg-0;
+        }
+
+        &--skipped {
+            // color: $warning;
+        }
+
+        // Answers
+        &--answer-correct {
+            color: $success;
+        }
+
+        &--answer-incorrect {
+            color: $danger;
+        }
+
+        &--answer-skipped {
+            color: $warning;
+        }
+    }
+}
+
+
+// Lesson Comments Sidebar
+.lesson-comments-sidebar {
+    position: fixed;
+    z-index: 4;
+    top: 57px;
+    inset-inline-end: 0;
+    height: calc(100dvh - 57px);
+    width: 375px;
+    background-color: $bgc-800;
+    overflow-y: auto;
+    overflow-x: hidden;
+    border-inline-start: 1px solid $border-color-dark;
+    transform: translateX(100%);
+    transition: none;
+    padding: 1.125rem;
+
+    &.is-visible {
+        transition: transform 0.3s cubic-bezier(0.075, 0.82, 0.165, 1);
+        transform: translateX(0);
+    }
+
+    // Comments
+    .comments {
+
+        .comment {
+            padding-block: 1.125rem;
+            padding-inline: 2.25rem;
+            margin-inline: -2.25rem;
+
+            // Child comments
+            .comment {
+                margin-block-start: 1.125rem;
+                margin-block-end: -1.125rem;
+
+                &:last-child {
+                    border-block-end: 0;
+                }
+
+                @include media-breakpoint-up(lg) {
+                    padding-inline-start: 3.375rem;
+                }
+            }
+        }
+
+        & + form {
+            padding-inline: 1.125rem;
+            margin-inline: -1.125rem;
+            margin-block-start: 1.125rem;
+            padding-block-start: 1.125rem;
+            border-block-start: 1px solid $border-color-dark;
+        }
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: .5;
+    }
+}

@@ -1,0 +1,33 @@
+//
+// Filter
+//
+
+.filter-list {
+    display: flex;
+    gap: 0.5rem;
+    flex-direction: row;
+    flex-wrap: wrap;
+
+    @include media-breakpoint-up(sm) {
+
+    }
+
+    &__item {
+        flex-basis: 100%;
+
+        @include media-breakpoint-up(sm) {
+            flex-basis: calc(50% - 0.5rem);
+        }
+
+        @include media-breakpoint-up(md) {
+            flex-basis: auto;
+        }
+
+        .form-select {
+
+            @include media-breakpoint-down(md) {
+                width: 100% !important;
+            }
+        }
+    }
+}

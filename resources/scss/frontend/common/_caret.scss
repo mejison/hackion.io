@@ -1,0 +1,30 @@
+//
+// Caret
+//
+
+.dropdown-toggle {
+
+    &::after {
+        width: $caret-width;
+        height: $caret-width;
+        border: 0 !important;
+        background-image: escape-svg(url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M4.23441 5.83438C4.38443 5.6844 4.58788 5.60015 4.80001 5.60015C5.01214 5.60015 5.21559 5.6844 5.36561 5.83438L8.00001 8.46878L10.6344 5.83438C10.7082 5.75797 10.7965 5.69703 10.8941 5.6551C10.9917 5.61317 11.0967 5.5911 11.2029 5.59018C11.3091 5.58926 11.4145 5.6095 11.5128 5.64972C11.6111 5.68995 11.7004 5.74935 11.7755 5.82446C11.8506 5.89958 11.91 5.9889 11.9503 6.08722C11.9905 6.18553 12.0107 6.29088 12.0098 6.3971C12.0089 6.50332 11.9868 6.6083 11.9449 6.7059C11.903 6.80351 11.842 6.89178 11.7656 6.96558L8.56561 10.1656C8.41559 10.3156 8.21214 10.3998 8.00001 10.3998C7.78788 10.3998 7.58443 10.3156 7.43441 10.1656L4.23441 6.96558C4.08444 6.81556 4.00018 6.61211 4.00018 6.39998C4.00018 6.18785 4.08444 5.9844 4.23441 5.83438Z' fill='#{$fg-0}'/%3E%3C/svg%3E%0A"));
+        background-repeat: no-repeat;
+        background-position: center center;
+        -webkit-transition: -webkit-transform 0.2s ease;
+        transition: -webkit-transform 0.2s ease;
+        transition: transform 0.2s ease;
+        transition: transform 0.2s ease, -webkit-transform 0.2s ease;
+        margin-top: .65rem;
+    }
+
+    &.show {
+
+        &::after {
+            -webkit-transform-origin: center;
+            transform-origin: center;
+            -webkit-transform: rotate(-180deg);
+            transform: rotate(-180deg);
+        }
+    }
+}

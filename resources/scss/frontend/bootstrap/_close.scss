@@ -1,0 +1,25 @@
+//
+// Close
+//
+
+.btn-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    background-color: $btn-close-bg-color;
+    background-image: var(--#{$prefix}btn-close-bg);
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: 35%;
+    border: 0; // for button elements
+    border-radius: $border-radius-pill;
+
+    &:hover {
+
+    }
+
+    &:focus {
+
+    }
+}

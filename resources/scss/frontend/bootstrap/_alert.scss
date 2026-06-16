@@ -1,0 +1,116 @@
+//
+// Alert
+//
+
+.alert {
+    position: relative;
+    padding: var(--#{$prefix}alert-padding-y) var(--#{$prefix}alert-padding-x);
+    padding-inline-end: 1rem;
+    margin-bottom: var(--#{$prefix}alert-margin-bottom);
+    margin-inline-start: 1.75rem;
+    color: var(--#{$prefix}alert-color);
+    background-color: var(--#{$prefix}alert-bg);
+    border: var(--#{$prefix}alert-border);
+    @include border-radius(var(--#{$prefix}alert-border-radius));
+
+    &::before {
+        content: "";
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        inset-inline-start: -1.75rem;
+        inset-block-start: 50%;
+        transform: translateY(-50%);
+        width: 3.5rem;
+        height: 3.5rem;
+        border-radius: $border-radius-pill;
+        background-color: $bgc-700;
+        border: 0.25rem solid var(--#{$prefix}alert-icon-border-color, transparent);
+    }
+}
+
+// Headings for larger alerts
+.alert-heading {
+    // Specified to prevent conflicts of changing $headings-color
+    color: inherit;
+}
+
+// Provide class for links that match alerts
+.alert-link {
+    font-weight: $alert-link-font-weight;
+    color: var(--#{$prefix}alert-link-color);
+}
+
+
+// Dismissible alerts
+//
+// Expand the right padding and account for the close button's positioning.
+
+.alert-dismissible {
+    padding-right: $alert-dismissible-padding-r;
+
+    // Adjust close link position
+    .btn-close {
+        position: absolute;
+        top: 0;
+        right: 0;
+        z-index: $stretched-link-z-index + 1;
+        padding: $alert-padding-y * 1.25 $alert-padding-x;
+    }
+}
+
+.alert-danger {
+
+    &::before {
+        border-color: $danger;
+        background-image: url("data:image/svg+xml,%3Csvg width='26' height='26' viewBox='0 0 26 26' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M6.5 19.5L19.5 6.5M6.5 6.5L19.5 19.5' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E%0A");
+        background-size: 1.625rem;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+}
+
+.alert-warning {
+
+    &::before {
+        border-color: $warning;
+        background-image: url("data:image/svg+xml,%3Csvg width='4' height='24' viewBox='0 0 4 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg clip-path='url(%23clip0_425_6995)'%3E%3Cpath d='M3.5 3C3.5 2.17031 2.82969 1.5 2 1.5C1.17031 1.5 0.5 2.17031 0.5 3V15C0.5 15.8297 1.17031 16.5 2 16.5C2.82969 16.5 3.5 15.8297 3.5 15V3ZM2 22.5C2.49728 22.5 2.97419 22.3025 3.32583 21.9508C3.67746 21.5992 3.875 21.1223 3.875 20.625C3.875 20.1277 3.67746 19.6508 3.32583 19.2992C2.97419 18.9475 2.49728 18.75 2 18.75C1.50272 18.75 1.02581 18.9475 0.674175 19.2992C0.322544 19.6508 0.125 20.1277 0.125 20.625C0.125 21.1223 0.322544 21.5992 0.674175 21.9508C1.02581 22.3025 1.50272 22.5 2 22.5Z' fill='white'/%3E%3C/g%3E%3Cdefs%3E%3CclipPath id='clip0_425_6995'%3E%3Crect width='3' height='24' fill='white' transform='translate(0.5)'/%3E%3C/clipPath%3E%3C/defs%3E%3C/svg%3E%0A");
+        background-size: 0.25rem 1.5rem;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+}
+
+.alert-info {
+
+    &::before {
+        border-color: $info;
+        background-image: url("data:image/svg+xml,%3Csvg width='8' height='22' viewBox='0 0 8 22' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg clip-path='url(%23clip0_425_7007)'%3E%3Cpath d='M2 3.66663C2 3.13619 2.21071 2.62749 2.58579 2.25241C2.96086 1.87734 3.46957 1.66663 4 1.66663C4.53043 1.66663 5.03914 1.87734 5.41421 2.25241C5.78929 2.62749 6 3.13619 6 3.66663C6 4.19706 5.78929 4.70577 5.41421 5.08084C5.03914 5.45591 4.53043 5.66663 4 5.66663C3.46957 5.66663 2.96086 5.45591 2.58579 5.08084C2.21071 4.70577 2 4.19706 2 3.66663ZM0 9.66663C0 8.92913 0.595833 8.33329 1.33333 8.33329H4C4.7375 8.33329 5.33333 8.92913 5.33333 9.66663V19H6.66667C7.40417 19 8 19.5958 8 20.3333C8 21.0708 7.40417 21.6666 6.66667 21.6666H1.33333C0.595833 21.6666 0 21.0708 0 20.3333C0 19.5958 0.595833 19 1.33333 19H2.66667V11H1.33333C0.595833 11 0 10.4041 0 9.66663Z' fill='white'/%3E%3C/g%3E%3Cdefs%3E%3CclipPath id='clip0_425_7007'%3E%3Crect width='8' height='21.3333' fill='white' transform='translate(0 0.333313)'/%3E%3C/clipPath%3E%3C/defs%3E%3C/svg%3E%0A");
+        background-size: 0.5rem 1.375rem;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+}
+
+.alert-success {
+
+    &::before {
+        border-color: $success;
+        background-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M20.0489 6.35159C20.2739 6.57662 20.4002 6.88179 20.4002 7.19999C20.4002 7.51819 20.2739 7.82335 20.0489 8.04839L10.4489 17.6484C10.2239 17.8734 9.91869 17.9997 9.60049 17.9997C9.28229 17.9997 8.97712 17.8734 8.75209 17.6484L3.95209 12.8484C3.7335 12.6221 3.61255 12.3189 3.61528 12.0043C3.61801 11.6897 3.74422 11.3887 3.96671 11.1662C4.1892 10.9437 4.49017 10.8175 4.80481 10.8148C5.11944 10.812 5.42257 10.933 5.64889 11.1516L9.60049 15.1032L18.3521 6.35159C18.5771 6.12662 18.8823 6.00024 19.2005 6.00024C19.5187 6.00024 19.8239 6.12662 20.0489 6.35159Z' fill='white'/%3E%3C/svg%3E%0A");
+        background-size: 1.5rem 1.5rem;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+}
+
+
+// Generate contextual modifier classes for colorizing the alert
+@each $state in map-keys($theme-colors) {
+    .alert-#{$state} {
+        --#{$prefix}alert-color: #{$fg-0};
+        --#{$prefix}alert-bg: #{$bgc-700};
+        --#{$prefix}alert-border-color: #{$bgc-500};
+        --#{$prefix}alert-link-color: var(--#{$prefix}#{$state}-text-emphasis);
+    }
+}

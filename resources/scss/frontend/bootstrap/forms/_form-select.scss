@@ -1,0 +1,7 @@
+.form-select {
+    text-transform: uppercase;
+    @extend %heading;
+    margin-block-end: 0;
+    background-color: $form-select-bg;
+    border: none;
+}

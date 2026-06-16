@@ -1,0 +1,56 @@
+//
+// Lesson - Footer
+//
+
+// Footer
+.footer-lesson {
+    position: fixed;
+    inset-inline: 0;
+    inset-block-end: 0;
+    padding-block: 0.75rem;
+    z-index: 3;
+    border-block-start: 1px solid $bgc-500;
+    background-color: rgba($bgc-900, 0.9);
+    backdrop-filter: blur(8px);
+}
+
+.lesson-nav {
+
+    &__btn {
+
+        svg {
+            font-weight: 400;
+        }
+
+        &--status {
+            color: $accent;
+        }
+
+        &--submit {
+
+        }
+
+
+        &--prev,
+        &--next {
+            @include media-breakpoint-down(md) {
+                position: relative;
+                width: 2.5rem;
+                height: 2.5rem;
+                padding: 0;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+
+                svg {
+                    width: 1.25rem;
+                    height: 1.25rem;
+                }
+
+                > span {
+                    display: none;
+                }
+            }
+        }
+    }
+}

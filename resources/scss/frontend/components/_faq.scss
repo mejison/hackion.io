@@ -1,0 +1,32 @@
+//
+// FAQ
+//
+
+.faq {
+
+
+    @include media-breakpoint-up(md) {
+
+    }
+
+    &__item {
+
+    }
+}
+
+.faq-list {
+
+    &__item {
+        border-top: 1px solid $border-color-dark;
+        padding-block: 2.25rem;
+    }
+
+    &__question {
+        font-weight: bold;
+        color: $headings-color-dark;
+    }
+
+    &__answer {
+
+    }
+}

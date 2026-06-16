@@ -1,0 +1,594 @@
+//- Options
+//- ----------------------------------------------
+// Quickly modify global styling by enabling or disabling optional features.
+$enable-cssgrid: true;
+
+$enable-dark-mode: true;
+$color-mode-type: data;
+
+// Prefix for :root CSS variables
+$prefix: bs-;
+
+
+//- Spacing
+//- ----------------------------------------------
+// Control the default styling of most Bootstrap elements by modifying these
+// variables. Mostly focused on spacing.
+// You can add more entries to the $spacers map, should you need more variation.
+
+$spacer: 1rem;
+$spacers: (
+    0: 0,
+    1: $spacer * .25,
+    2: $spacer * .5,
+    3: $spacer,
+    4: $spacer * 1.5,
+    5: $spacer * 2.25,
+    6: $spacer * 3,
+    7: $spacer * 4,
+    8: $spacer * 5,
+    12: $spacer * 9,
+);
+
+
+//- Base
+//- ----------------------------------------------
+
+
+//- Links
+//- ----------------------------------------------
+// Style anchor elements.
+$link-decoration: none;
+
+
+// Paragraphs
+//- ----------------------------------------------
+// Style p element.
+
+$paragraph-margin-bottom: 1.625rem;
+
+
+// Components
+//- ----------------------------------------------
+$border-width: 1px;
+$border-widths: (
+    1: 1px,
+    2: 2px,
+    3: 3px,
+    4: 4px,
+    5: 5px
+);
+$border-style: solid;
+
+// Define common padding and border radius sizes and more.
+/*$border-radius:               .375rem;
+$border-radius-sm:            .25rem;
+$border-radius-lg:            .5rem;
+$border-radius-xl:            .75rem;
+$border-radius-xxl:           1.5rem;
+$border-radius-pill:          50rem;*/
+
+$border-radius: .325rem;
+$border-radius-sm: .25rem;
+$border-radius-lg: .375rem;
+$border-radius-xl: .5rem;
+$border-radius-xxl: .75rem;
+$border-radius-pill: 50rem;
+
+$focus-ring-width: .25rem;
+$focus-ring-opacity: .25;
+$focus-ring-blur: 0;
+
+$caret-width: 1rem;
+$caret-spacing: $caret-width * .375;
+
+
+// Typography
+//- ----------------------------------------------
+// Font, line-height, and color for body text, headings, and more.
+$font-family-sans-serif: 'Titillium Web', sans-serif;
+$font-family-monospace: 'Titillium Web', monospace;
+$font-family-base: var(--#{$prefix}font-sans-serif);
+$font-family-code: var(--#{$prefix}font-monospace);
+
+// $font-size-root affects the value of `rem`, which is used for as well font sizes, paddings, and margins
+// $font-size-base affects the font size of the body text
+$font-size-root: null !default;
+$font-size-base: 1rem; // Assumes the browser default, typically `16px`
+$font-size-sm: $font-size-base * .875;
+$font-size-lg: $font-size-base * 1.25;
+
+$font-weight-lighter: lighter !default;
+$font-weight-light: 300 !default;
+$font-weight-normal: 400 !default;
+$font-weight-medium: 500 !default;
+$font-weight-semibold: 600 !default;
+$font-weight-bold: 700;
+$font-weight-bolder: bolder !default;
+
+$font-weight-base: $font-weight-normal !default;
+
+$line-height-base: 1.625;
+$line-height-sm: 1.25 !default;
+$line-height-lg: 2 !default;
+
+$h1-font-size: $font-size-base * 3;
+$h2-font-size: $font-size-base * 2.25;
+$h3-font-size: $font-size-base * 1.875;
+$h4-font-size: $font-size-base * 1.5;
+$h5-font-size: $font-size-base * 1.25;
+$h6-font-size: $font-size-base * 1.125;
+
+$h1-line-height: 1em;
+$h2-line-height: 1.11em;
+$h3-line-height: 1.2em;
+$h4-line-height: 1.33em;
+$h5-line-height: 1.4em;
+$h6-line-height: 1.55em;
+
+$font-sizes: (
+    1: $h1-font-size,
+    2: $h2-font-size,
+    3: $h3-font-size,
+    4: $h4-font-size,
+    5: $h5-font-size,
+    6: $h6-font-size
+);
+
+$headings-margin-bottom: $spacer * .5;
+$headings-font-family: 'Titillium Web', sans-serif;
+$headings-font-style: none;
+$headings-font-weight: $font-weight-bold;
+$headings-text-transform: uppercase;
+
+$display-font-sizes: (
+    1: 5rem,
+    2: 4.5rem,
+    3: 4rem,
+    4: 3.5rem,
+    5: 3rem,
+    6: 2.5rem
+);
+
+$fs-xs: .75rem;
+$fs-sm: .875rem;
+$fs-base: 1rem;
+$fs-lg: 1.125rem;
+$fs-xl: 1.25rem;
+$fs-2xl: 1.5rem;
+$fs-3xl: 1.875rem;
+$fs-4xl: 2.25rem;
+$fs-5xl: 3rem;
+$fs-6xl: 3.75rem;
+
+$lh-xs: 1rem;
+$lh-sm: 1.25rem;
+$lh-base: 1.625rem;
+$lh-lg: 1.75rem;
+$lh-xl: 1.75rem;
+$lh-2xl: 2rem;
+$lh-3xl: 2.25rem;
+$lh-4xl: 2.5rem;
+$lh-5xl: 3rem;
+$lh-6xl: 3.75rem;
+
+$small-font-size: .875em !default;
+
+
+// Tables
+//- ----------------------------------------------
+// Customizes the `.table` component with basic values, each used across all table variations.
+
+$table-cell-padding-y: 1.25rem;
+$table-cell-padding-x: 1.75rem;
+$table-cell-padding-y-sm: .5rem !default;
+$table-cell-padding-x-sm: .5rem !default;
+
+$table-cell-vertical-align: top !default;
+
+$table-th-font-weight: bold;
+
+$table-border-width: var(--#{$prefix}border-width) !default;
+
+$table-striped-order: even;
+$table-striped-columns-order: odd;
+
+$table-bg-scale: -80% !default;
+
+
+// Buttons + Forms
+//- ----------------------------------------------
+// Shared variables that are reassigned to `$input-` and `$btn-` specific variables.
+$input-btn-padding-y: .75rem;
+$input-btn-padding-x: 1.5rem;
+$input-btn-font-family: null;
+$input-btn-font-size: $fs-sm;
+$input-btn-line-height: 1.4286;
+
+$input-btn-focus-width: $focus-ring-width !default;
+$input-btn-focus-color-opacity: $focus-ring-opacity !default;
+$input-btn-focus-blur: $focus-ring-blur !default;
+
+$input-btn-padding-y-sm: .25rem !default;
+$input-btn-padding-x-sm: .5rem !default;
+$input-btn-font-size-sm: $font-size-sm !default;
+
+$input-btn-padding-y-lg: .5rem !default;
+$input-btn-padding-x-lg: 1rem !default;
+$input-btn-font-size-lg: $font-size-lg !default;
+
+$input-btn-border-width: var(--#{$prefix}border-width) !default;
+
+
+// Buttons
+//- ----------------------------------------------
+// For each of Bootstrap's buttons, define text, background, and border color.
+$btn-color: var(--#{$prefix}body-color) !default;
+$btn-padding-y: 0.625rem;
+$btn-padding-x: 1.375rem;
+$btn-font-family: $headings-font-family;
+$btn-font-size: $fs-sm;
+$btn-line-height: 1rem;
+$btn-white-space: null; // Set to `nowrap` to prevent text wrapping
+
+$btn-padding-y-sm: .375rem;
+$btn-padding-x-sm: .875rem;
+$btn-font-size-sm: $fs-xs;
+
+$btn-padding-y-lg: .875rem;
+$btn-padding-x-lg: 1.875rem;
+$btn-font-size-lg: $fs-base;
+
+$btn-border-width: 2px;
+
+$btn-font-weight: $font-weight-bold;
+$btn-focus-width: $input-btn-focus-width !default;
+$btn-disabled-opacity: .65;
+
+// Allows for customizing button radius independently from global border radius
+$btn-border-radius: var(--#{$prefix}border-radius-pill);
+$btn-border-radius-sm: var(--#{$prefix}border-radius-pill);
+$btn-border-radius-lg: var(--#{$prefix}border-radius-pill);
+
+$btn-transition: color .15s ease-in-out, background-color .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out !default;
+
+$btn-hover-bg-shade-amount: 15% !default;
+$btn-hover-bg-tint-amount: 15% !default;
+$btn-hover-border-shade-amount: 20% !default;
+$btn-hover-border-tint-amount: 10% !default;
+$btn-active-bg-shade-amount: 20% !default;
+$btn-active-bg-tint-amount: 20% !default;
+$btn-active-border-shade-amount: 25% !default;
+$btn-active-border-tint-amount: 10% !default;
+
+
+// Forms
+//- ----------------------------------------------
+
+$form-label-margin-bottom: .75rem;
+$form-label-font-size: $fs-sm;
+$form-label-font-style: italic;
+$form-label-font-weight: bold;
+
+$input-padding-y: $input-btn-padding-y !default;
+$input-padding-x: $input-btn-padding-x !default;
+$input-font-family: $input-btn-font-family !default;
+$input-font-size: $input-btn-font-size !default;
+$input-font-weight: $font-weight-base !default;
+$input-line-height: $input-btn-line-height !default;
+
+$input-border-width: $input-btn-border-width;
+
+$input-border-radius: var(--#{$prefix}border-radius-xxl);
+
+$input-height-border: calc(#{$input-border-width} * 2) !default; // stylelint-disable-line function-disallowed-list
+
+$input-height-inner: add($input-line-height * 1em, $input-padding-y * 2) !default;
+$input-height-inner-half: add($input-line-height * .5em, $input-padding-y) !default;
+$input-height-inner-quarter: add($input-line-height * .25em, $input-padding-y * .5) !default;
+
+$input-height: add($input-line-height * 1em, add($input-padding-y * 2, $input-height-border, false)) !default;
+
+$input-transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out !default;
+
+$form-color-width: 3rem !default;
+
+$form-check-input-width: 1.5em;
+$form-check-min-height: $font-size-base * $line-height-base !default;
+$form-check-padding-start: $form-check-input-width + .625em;
+$form-check-margin-bottom: .25rem;
+$form-check-label-cursor: pointer;
+$form-check-transition: null;
+
+$form-check-input-active-filter: brightness(90%);
+
+$form-check-input-border: var(--#{$prefix}border-width) solid var(--#{$prefix}border-color);
+$form-check-input-border-radius: .375em;
+
+$form-check-radio-border-radius: 50%;
+
+$form-check-input-checked-bg-image-size: 1.25em 1.25em;
+
+$form-check-input-disabled-opacity: .5;
+$form-check-label-disabled-opacity: $form-check-input-disabled-opacity;
+$form-check-btn-check-disabled-opacity: $btn-disabled-opacity;
+
+$form-check-inline-margin-end: 1rem;
+
+
+$form-switch-width: 3em;
+$form-switch-height: 1.625rem;
+$form-switch-padding-start: $form-switch-width + .625em;
+$form-switch-border-radius: $border-radius-pill;
+$form-switch-transition: background-position .15s ease-in-out !default;
+
+$form-switch-checked-bg-position: right center !default;
+
+$input-group-addon-padding-y: $input-padding-y !default;
+$input-group-addon-padding-x: $input-padding-x !default;
+$input-group-addon-font-weight: $input-font-weight !default;
+
+$form-select-padding-y: $input-padding-y;
+$form-select-padding-x: $input-padding-x;
+$form-select-font-family: $headings-font-family;
+$form-select-font-size: $input-font-size;
+$form-select-indicator-padding: $form-select-padding-x * 1.83;
+$form-select-font-weight: $font-weight-bold;
+$form-select-line-height: $input-line-height;
+$form-select-bg-position: right $form-select-padding-x center;
+$form-select-bg-size: 14px 14px; // In pixels because image dimensions
+
+$form-select-feedback-icon-padding-end: $form-select-padding-x * 2.5 + $form-select-indicator-padding !default;
+$form-select-feedback-icon-position: center right $form-select-indicator-padding !default;
+$form-select-feedback-icon-size: $input-height-inner-half $input-height-inner-half !default;
+
+$form-select-border-width: $input-border-width;
+$form-select-border-radius: $input-border-radius;
+
+$form-select-transition: $input-transition !default;
+
+
+// Close
+//- ----------------------------------------------
+$btn-close-width: 2.5rem;
+$btn-close-height: $btn-close-width;
+$btn-close-padding-x: .5rem;
+$btn-close-padding-y: $btn-close-padding-x;
+$btn-close-opacity: 1;
+$btn-close-hover-opacity: 1;
+$btn-close-focus-opacity: 1;
+$btn-close-disabled-opacity: 1;
+
+
+// Offcanvas
+//- ----------------------------------------------
+$offcanvas-horizontal-width: 400px !default;
+$offcanvas-transition-duration: .3s;
+$offcanvas-bg-color: var(--#{$prefix}body-bg);
+$offcanvas-color: var(--#{$prefix}body-color);
+
+
+// Navbar
+//- ----------------------------------------------
+$navbar-padding-y: 0;
+$navbar-padding-x: null !default;
+
+$nav-link-font-size: .85rem;
+
+$navbar-nav-link-padding-x: 2.15rem;
+$nav-link-padding-y: .15rem;
+
+$navbar-brand-font-size: 2rem;
+$nav-link-height: auto;
+$navbar-brand-height: $navbar-brand-font-size * $line-height-base !default;
+$navbar-brand-padding-y: 2rem;
+$navbar-brand-margin-end: 1rem;
+
+$navbar-toggler-padding-y: .5rem;
+$navbar-toggler-padding-x: .5rem;
+$navbar-toggler-font-size: $font-size-lg !default;
+$navbar-toggler-border-radius: 0;
+$navbar-toggler-focus-width: 0;
+$navbar-toggler-transition: none;
+
+
+// Dropdowns
+//- ----------------------------------------------
+// Dropdown menu container and contents.
+$dropdown-min-width: 12rem;
+$dropdown-padding-x: 0;
+$dropdown-padding-y: .5rem !default;
+$dropdown-spacer: .125rem !default;
+$dropdown-font-size: $fs-sm;
+$dropdown-border-radius: var(--#{$prefix}border-radius-lg);
+$dropdown-border-width: var(--#{$prefix}border-width);
+$dropdown-inner-border-radius: calc(#{$dropdown-border-radius} - #{$dropdown-border-width});
+$dropdown-divider-margin-y: $spacer * .5 !default;
+
+$dropdown-item-padding-y: .625rem;
+$dropdown-item-padding-x: 1.25rem;
+
+$dropdown-header-padding-x: $dropdown-item-padding-x;
+$dropdown-header-padding-y: $dropdown-padding-y;
+
+
+// Pagination
+//- ----------------------------------------------
+
+$pagination-padding-y: .625rem;
+$pagination-padding-x: 1.1875rem;
+
+$pagination-font-size: $fs-lg;
+$pagination-gap: 0.75rem;
+
+$pagination-border-radius: $border-radius;
+$pagination-border-width: $border-width;
+
+$pagination-transition: color .15s ease-in-out, background-color .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+
+
+// Cards
+//- ----------------------------------------------
+
+$card-spacer-y: 1.75rem;
+$card-spacer-x: 1.75rem;
+$card-title-spacer-y: 1rem;
+$card-border-width: var(--#{$prefix}border-width);
+$card-border-radius: var(--#{$prefix}border-radius-lg);
+$card-box-shadow: null;
+$card-inner-border-radius: subtract($card-border-radius, $card-border-width);
+$card-cap-padding-y: $card-spacer-y * .5 !default;
+$card-cap-padding-x: $card-spacer-x !default;
+$card-height: null;
+$card-color: null;
+$card-bg: var(--#{$prefix}body-bg);
+$card-img-overlay-padding: $spacer !default;
+$card-group-margin: 1.5rem;
+
+
+// Accordion
+//- ----------------------------------------------
+
+$accordion-padding-y: 1.5rem;
+$accordion-padding-x: 1.5rem;
+$accordion-border-width: var(--#{$prefix}border-width) !default;
+$accordion-border-radius: var(--#{$prefix}border-radius-lg);
+$accordion-inner-border-radius: subtract($accordion-border-radius, $accordion-border-width);
+
+$accordion-body-padding-y: $accordion-padding-y !default;
+$accordion-body-padding-x: $accordion-padding-x !default;
+
+$accordion-button-padding-y: $accordion-padding-y !default;
+$accordion-button-padding-x: $accordion-padding-x !default;
+$accordion-button-bg: var(--#{$prefix}accordion-bg) !default;
+
+$accordion-icon-width: 1.5rem;
+$accordion-icon-transition: transform .2s ease-in-out;
+$accordion-icon-transform: rotate(-180deg) !default;
+
+
+// Tooltips
+//- ----------------------------------------------
+$tooltip-font-size: $fs-xs;
+$tooltip-max-width: 200px;
+$tooltip-border-radius: var(--#{$prefix}border-radius);
+$tooltip-opacity: .9;
+$tooltip-padding-y: $spacer * .5;
+$tooltip-padding-x: $spacer;
+$tooltip-margin: 10px;
+
+$tooltip-arrow-width: .8rem !default;
+$tooltip-arrow-height: .4rem !default;
+
+
+// Breadcrumb
+//- ----------------------------------------------
+$breadcrumb-font-size: null;
+$breadcrumb-padding-y: 0;
+$breadcrumb-padding-x: 0;
+$breadcrumb-item-padding-x: .75rem !default;
+$breadcrumb-margin-bottom: 0;
+$breadcrumb-bg: null;
+$breadcrumb-divider: quote("/");
+$breadcrumb-divider-flipped: $breadcrumb-divider;
+$breadcrumb-border-radius: 0;
+
+
+// Toasts
+//- ----------------------------------------------
+
+$toast-max-width: 350px;
+$toast-padding-x: 1rem;
+$toast-padding-y: .875rem;
+$toast-font-size: .875rem;
+$toast-color: null;
+$toast-background-color: rgba(var(--#{$prefix}body-bg-rgb), .85);
+$toast-border-width: var(--#{$prefix}border-width);
+$toast-border-color: var(--#{$prefix}border-color-translucent);
+$toast-border-radius: var(--#{$prefix}border-radius);
+$toast-box-shadow: var(--#{$prefix}box-shadow);
+// $toast-spacing:                     $container-padding-x;
+
+$toast-header-color: var(--#{$prefix}secondary-color);
+$toast-header-background-color: rgba(var(--#{$prefix}body-bg-rgb), .85);
+$toast-header-border-color: $toast-border-color;
+
+
+// Badge
+//- ----------------------------------------------
+$badge-font-size: .625rem;
+$badge-font-weight: $font-weight-bold;
+$badge-padding-y: .1875rem;
+$badge-padding-x: .625rem;
+$badge-border-radius: var(--#{$prefix}border-radius-sm);
+
+$badge-font-size-lg: $fs-xs;
+$badge-padding-y-lg: .25rem;
+$badge-padding-x-lg: .75rem;
+
+
+// Modals
+//- ----------------------------------------------
+$modal-inner-padding: $spacer * 2.25;
+
+$modal-footer-margin-between: .5rem;
+
+$modal-dialog-margin: .75rem;
+$modal-dialog-margin-y-sm-up: 1.75rem;
+
+$modal-title-line-height: null;
+
+$modal-content-border-width: var(--#{$prefix}border-width);
+$modal-content-border-radius: var(--#{$prefix}border-radius-lg);
+$modal-content-inner-border-radius: subtract($modal-content-border-radius, $modal-content-border-width);
+// $modal-content-box-shadow-xs:       $box-shadow-sm !default;
+$modal-content-box-shadow-sm-up: 0px 0px 0px 0px rgba(0, 0, 0, 0.10), 0px 20px 45px 0px rgba(0, 0, 0, 0.10), 0px 81px 81px 0px rgba(0, 0, 0, 0.09), 0px 183px 110px 0px rgba(0, 0, 0, 0.05), 0px 325px 130px 0px rgba(0, 0, 0, 0.01), 0px 507px 142px 0px rgba(0, 0, 0, 0.00);
+
+$modal-header-border-width: $modal-content-border-width !default;
+$modal-header-padding-y: $spacer * 3;
+$modal-header-padding-x: $modal-inner-padding;
+$modal-header-padding: $modal-header-padding-y $modal-header-padding-x !default; // Keep this for backwards compatibility
+
+$modal-footer-border-width: $modal-header-border-width !default;
+
+$modal-sm: 526px;
+$modal-md: 636px;
+$modal-lg: 800px !default;
+$modal-xl: 1140px !default;
+
+$modal-fade-transform: translate(0, -50px) !default;
+$modal-show-transform: none !default;
+$modal-transition: transform .3s ease-out !default;
+$modal-scale-transform: scale(1.02) !default;
+
+
+// Alerts
+//- ----------------------------------------------
+// Define alert colors, border radius, and padding.
+$alert-padding-y: $spacer * 0.875;
+$alert-padding-x: $spacer * 3;
+$alert-margin-bottom: 1rem !default;
+$alert-border-radius: var(--#{$prefix}border-radius) !default;
+$alert-link-font-weight: $font-weight-bold !default;
+$alert-border-width: var(--#{$prefix}border-width) !default;
+$alert-dismissible-padding-r: $alert-padding-x * 3 !default; // 3x covers width of x plus default padding on either side
+
+
+// Progress bars
+//- ----------------------------------------------
+$progress-height: 0.75rem;
+$progress-font-size: $fs-xs;
+$progress-border-radius: var(--#{$prefix}border-radius-lg);
+$progress-bar-animation-timing: 1s linear infinite;
+$progress-bar-transition: width .6s ease;
+
+
+// Code
+//- ----------------------------------------------
+$code-font-size: $fs-sm;
+
+$kbd-padding-y: .1875rem !default;
+$kbd-padding-x: .375rem !default;
+$kbd-font-size: $code-font-size !default;
+
+$pre-color: null !default;

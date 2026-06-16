@@ -1,0 +1,113 @@
+.toast {
+
+}
+
+.toast-container {
+
+}
+
+.toast-header {
+
+    .btn-close {
+
+    }
+}
+
+.toast-body {
+
+    p:last-child {
+        margin-bottom: 0;
+    }
+}
+
+/* Admin Notification */
+.toast--admin {
+
+    .toast-header {
+        position: relative;
+        padding: 0;
+        border-bottom: 0;
+    }
+
+    .toast-body {
+        padding-block-start: 0;
+        padding-block-end: 1rem;
+    }
+
+    .toast__avatar {
+        margin-inline: auto;
+        margin-block-start: 0;
+        transform: translateY(-50%);
+        width: 4rem;
+        height: 4rem;
+        object-fit: cover;
+        border: 0.25rem solid #{$accent};
+        border-radius: 999px;
+    }
+
+    .toast__close {
+        position: absolute;
+        right: 0.25rem;
+        top: 0.25rem;
+        margin: 0;
+        width: 1.75rem;
+        height: 1.75rem;
+        background-color: transparent;
+    }
+}
+
+/* Alerts */
+.toast--alert {
+    position: relative;
+
+    .toast__close {
+        position: absolute;
+        right: 0.25rem;
+        top: 0.25rem;
+        margin: 0;
+        width: 1.75rem;
+        height: 1.75rem;
+        background-color: transparent;
+    }
+
+    .toast__icon {
+        width: 1.5rem;
+        height: 1.5rem;
+    }
+
+    .toast-body__inner-wrapper {
+        gap: 0.75rem;
+    }
+
+    // Success
+    &-success {
+
+        .toast__icon {
+            color: #{$accent};
+        }
+    }
+
+    // Info
+    &-info {
+
+        .toast__icon {
+            color: #{$primary-300};
+        }
+    }
+
+    // Warning
+    &-warning {
+
+        .toast__icon {
+            color: #{$warning};
+        }
+    }
+
+    // Danger
+    &-danger {
+
+        .toast__icon {
+            color: #{$danger};
+        }
+    }
+}

@@ -1,0 +1,22 @@
+/*! Quill Editor */
+
+@import "../dashlite_variables";
+@import "../vendors/quill/quill";
+
+
+.ql-html:after {
+    content: "#";
+    color: $base-500;
+}
+
+.ql-html-editor {
+    position: absolute;
+    background: #fffff0;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    border: 0;
+    padding: 12px;
+    box-sizing: border-box;
+}

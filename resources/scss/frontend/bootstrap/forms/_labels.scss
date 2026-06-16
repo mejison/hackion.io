@@ -1,0 +1,9 @@
+//
+// Labels
+//
+
+.form-label {
+    @extend %heading;
+    text-transform: uppercase;
+    font-family: $headings-font-family;
+}
